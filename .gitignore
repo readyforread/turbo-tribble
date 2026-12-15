@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Firmware / upload storage (generated at runtime)
+storage/
+
+# Logs & local artifacts
+*.log
+npm-debug.log*
+
+# Python tooling (scripts/)
+__pycache__/
+*.pyc
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Source archives (the site lives in the repository, not in a zip)
+*.zip

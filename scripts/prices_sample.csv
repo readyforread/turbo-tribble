@@ -1,0 +1,30 @@
+brand,ecu_pattern,tags,price_rub
+BMW,MD1,Stage 1|DPF Off|EGR Off|AdBlue Off,12000
+BMW,MD1,Stage 1,9500
+BMW,EDC17,Stage 1|DPF Off|EGR Off,6000
+BMW,EDC17,Stage 1,4500
+BMW,EDC17,DPF Off|EGR Off,3500
+Mercedes-Benz,MD1,AdBlue Off|DPF Off|EGR Off,10500
+Mercedes-Benz,MD1,Stage 1,9000
+Volkswagen,EDC17,Stage 1|DPF Off|EGR Off,5500
+Volkswagen,EDC17,Stage 1,4000
+Volkswagen,ME17.5,Stage 1|Euro-2,2000
+Skoda,Simos 12,Stage 2|Euro-2,6500
+Skoda,Simos 12,Stage 1,4800
+Toyota,Denso,Stage 1|DPF Off|EGR Off,6500
+Toyota,Denso,Stage 1|Euro-2,3500
+Toyota,Denso,Euro-2,2200
+Hyundai,ME17.9.21,Stage 1|Euro-2,1800
+Kia,SIM2K-251,Stage 1|Euro-2,4200
+LADA,M86,Stage 1|Euro-2,1200
+*,MD1,Stage 1,9000
+*,MG1,Stage 1,7500
+*,EDC17,Stage 1|DPF Off|EGR Off,5500
+*,EDC17,Stage 1,4200
+*,EDC17,DPF Off|EGR Off,3200
+*,*,DPF Off|EGR Off|AdBlue Off,5500
+*,*,DPF Off|EGR Off,3000
+*,*,Stage 1|Euro-2,3000
+*,*,Stage 1,3500
+*,*,Euro-2,2000
+*,*,AdBlue Off,4500
