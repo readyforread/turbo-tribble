@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Segoe UI Mono", "Roboto Mono", Consolas, "Courier New", monospace;
+}
+
+@theme {
+  --radius-sm: 0px;
+  --radius-md: 1px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+}
+
+:root {
+  --font-inter: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-jetbrains: ui-monospace, "SF Mono", "Segoe UI Mono", "Roboto Mono", Consolas, "Courier New", monospace;
+}
+
+/* The native WebApp can override the six base colors at runtime. */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --tg-theme-bg-color: #0c0f13;
+  --tg-theme-secondary-bg-color: #161a20;
+  --tg-theme-text-color: #f3f6fa;
+  --tg-theme-hint-color: #97a2b1;
+  --tg-theme-button-color: #1089e6;
+  --tg-theme-button-text-color: #fff;
+
+  --fv-header-bg: #11151a;
+  --fv-surface-elevated: #1c2129;
+  --fv-surface-input: #101318;
+  --fv-tag: #272d36;
+  --fv-label: #acb6c3;
+  --fv-value: #d8dfe8;
+  --fv-mark: #e5eaf0;
+  --fv-border: #2b313a;
+  --fv-border-strong: #373e48;
+  --fv-border-hover: #4b5664;
+  --fv-accent-text: color-mix(in srgb, var(--tg-theme-button-color) 66%, #98f0ff);
+  --fv-accent-soft: color-mix(in srgb, var(--tg-theme-button-color) 17%, transparent);
+  --fv-accent-border: color-mix(in srgb, var(--tg-theme-button-color) 40%, transparent);
+  --fv-ok-text: #53cf9c;
+  --fv-ok-bg: #102821;
+  --fv-ok-border: #245545;
+  --fv-warn-text: #e1b46b;
+  --fv-warn-bg: #2e271d;
+  --fv-warn-border: #544632;
+  --fv-danger-text: #f48c89;
+  --fv-danger-bg: #331f23;
+  --fv-danger-border: #63363c;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --tg-theme-bg-color: #f2f4f7;
+  --tg-theme-secondary-bg-color: #fff;
+  --tg-theme-text-color: #111a28;
+  --tg-theme-hint-color: #626f80;
+  --tg-theme-button-color: #0676c8;
+  --tg-theme-button-text-color: #fff;
+
+  --fv-header-bg: #fff;
+  --fv-surface-elevated: #f6f8fa;
+  --fv-surface-input: #f4f6f9;
+  --fv-tag: #eef1f6;
+  --fv-label: #556275;
+  --fv-value: #2f3e50;
+  --fv-mark: #293747;
+  --fv-border: #dce1e8;
+  --fv-border-strong: #c4cdd9;
+  --fv-border-hover: #99aabb;
+  --fv-accent-text: var(--tg-theme-button-color);
+  --fv-accent-soft: color-mix(in srgb, var(--tg-theme-button-color) 10%, transparent);
+  --fv-accent-border: color-mix(in srgb, var(--tg-theme-button-color) 30%, transparent);
+  --fv-ok-text: #137c4c;
+  --fv-ok-bg: #e7f6ef;
+  --fv-ok-border: #b3ddcc;
+  --fv-warn-text: #945214;
+  --fv-warn-bg: #fff5e6;
+  --fv-warn-border: #efdcbe;
+  --fv-danger-text: #ad2930;
+  --fv-danger-bg: #fff1f1;
+  --fv-danger-border: #e8b2b4;
+}
+
+body {
+  min-height: 100dvh;
+  background: var(--tg-theme-bg-color);
+  color: var(--tg-theme-text-color);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:enabled, select:enabled { cursor: pointer; }
+button:disabled, select:disabled { cursor: not-allowed; }
+button:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--fv-accent-text);
+  outline-offset: 2px;
+}
+
+body:has(dialog[open], [aria-modal="true"]) { overflow: hidden; }
+
+.fv-primary,
+.fv-secondary,
+.fv-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  border-radius: var(--radius-xl);
+  transition: color 140ms, border-color 140ms, background-color 140ms, filter 140ms;
+}
+
+.fv-primary {
+  background: var(--tg-theme-button-color);
+  color: var(--tg-theme-button-text-color);
+}
+.fv-primary:enabled:hover { filter: brightness(1.07); }
+.fv-primary:disabled { opacity: 0.55; }
+.fv-primary:disabled, .fv-secondary:disabled { opacity: .55; }
+.fv-primary svg, .fv-secondary svg { flex-shrink: 0; }
+
+.fv-secondary {
+  background: var(--fv-surface-elevated);
+  border: 1px solid var(--fv-border-strong);
+  color: var(--tg-theme-text-color);
+}
+.fv-secondary:enabled:hover { border-color: var(--fv-border-hover); }
+
+.fv-icon {
+  padding: 0;
+  width: 38px;
+  min-height: 38px;
+  color: var(--fv-label);
+}
+.fv-icon:enabled:hover {
+  background: var(--fv-surface-elevated);
+  color: var(--tg-theme-text-color);
+}
+
+.fv-panel {
+  background: var(--tg-theme-secondary-bg-color);
+  border: 1px solid var(--fv-border);
+  border-radius: var(--radius-2xl);
+}
+
+.fv-muted { color: var(--tg-theme-hint-color); }
+.fv-accent { color: var(--fv-accent-text); }
+.fv-rule { border-color: var(--fv-border); }
+.fv-error {
+  color: var(--fv-danger-text);
+  background: var(--fv-danger-bg);
+  padding: 11px 14px;
+  font-size: 13px;
+  border-left: 2px solid var(--fv-danger-text);
+  overflow-wrap: anywhere;
+}
+
+.fv-dialog {
+  width: min(var(--fv-dialog-w, 440px), calc(100% - 28px));
+  max-height: 92dvh;
+  margin: auto;
+  background: var(--tg-theme-secondary-bg-color);
+  color: var(--tg-theme-text-color);
+  border: 1px solid var(--fv-border-strong);
+  border-radius: 2px;
+  outline: none;
+}
+.fv-dialog::backdrop { background: rgb(0 4 10 / 62%); }
+.fv-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: max-content;
+  max-width: min(420px, 92vw);
+  overflow-wrap: anywhere;
+  color: var(--tg-theme-text-color);
+  background: var(--fv-surface-elevated);
+  padding: 10px 13px;
+  font-size: 13px;
+  border: 1px solid var(--fv-border-strong);
+  border-inline-start: 3px solid var(--fv-accent-text);
+}
+.fv-toast[data-tone="error"] { border-inline-start-color: var(--fv-danger-text); }
+
+.fv-scroll { scrollbar-width: thin; scrollbar-color: var(--fv-border-hover) transparent; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (max-width: 959px) {
+  :root { --fv-dock-offset: 74px; }
+  .fv-toast { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 600px) {
+  .fv-dialog {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    border-radius: var(--radius-3xl) var(--radius-3xl) 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}
